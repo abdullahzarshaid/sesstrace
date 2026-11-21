@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.2.0 (21 November 2026)
+
+Added
+- `sesstrace run` refuses a base address that is not loopback unless `--allow-remote` is given, so a remote target
+  needs an explicit, acknowledged opt-in. The laboratory and the published checks use loopback and are unaffected.
+- `CONTRIBUTING.md`.
+
+The laboratory, the evaluator, the audit, the specifications and the frozen records under `checks/` are unchanged;
+the published verdicts are unchanged. Three tests were added for the loopback guard (148 tests in total).
+
 ## 3.1.1 (21 November 2026)
 
 Documentation and metadata of the release. The code, the tests and the checks are the files of 18 November 2026,

@@ -21,11 +21,24 @@ Exit status: 0 when the command did its work and every check it makes held,
 that the records were written and at least one step ended in an error.
 """
 import argparse
+import ipaddress
 import json
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 from . import __version__
+
+
+def _is_loopback(base):
+    """True when the host of the base address is a loopback address or name."""
+    host = (urlparse(base).hostname or "").lower()
+    if host == "localhost" or host.endswith(".localhost"):
+        return True
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
 from .fileio import read_json, write_json
 from .replay import audit, driver, evaluate, freeze, merge, witness, spec as specification
 
@@ -99,6 +112,11 @@ def _freeze_check(args):
 
 
 def _run(args):
+    if not args.allow_remote and not _is_loopback(args.base):
+        sys.stderr.write("sesstrace run: refusing a target address that is not loopback: %s\n" % args.base)
+        sys.stderr.write("The laboratory and the published checks use loopback. "
+                         "Pass --allow-remote to drive a remote target you are authorised to test.\n")
+        return 2
     spec = specification.load(args.spec)
     summary = driver.run_entry(spec, args.entry, args.revision, args.base, args.out)
     print(json.dumps({"entry": summary["target"], "revision": summary["variant"],
@@ -253,6 +271,8 @@ def build_parser():
     run.add_argument("--entry", required=True, help="id of the entry, for example T1.logout")
     run.add_argument("--revision", required=True, choices=specification.VARIANTS)
     run.add_argument("--base", required=True, help="base address of the target, for example http://127.0.0.1:18101")
+    run.add_argument("--allow-remote", action="store_true",
+                     help="permit a base address that is not loopback (only for a target you are authorised to test)")
     run.add_argument("--out", required=True, help="folder for the summary and the trace of this run")
     run.set_defaults(handler=_run)
 

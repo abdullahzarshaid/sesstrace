@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below. The entry will be replaced by the article once it has a DOI."
 title: "SessTrace: replay checks for the withdrawal of session authority"
 type: software
-version: 3.1.1
+version: 3.2.0
 date-released: 2026-11-21
 license: MIT
 repository-code: "https://github.com/abdullahzarshaid/sesstrace"

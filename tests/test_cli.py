@@ -179,6 +179,32 @@ class CommandLine(unittest.TestCase):
             self.assertTrue((Path(scratch) / "run" / "summary_T1.logout_fixed.json").is_file())
             self.assertTrue((Path(scratch) / "run" / "trace_T1.logout_fixed.json").is_file())
 
+    def test_run_refuses_a_target_that_is_not_loopback(self):
+        with tempfile.TemporaryDirectory(prefix="sesstrace-test-") as scratch:
+            out_dir = Path(scratch) / "run"
+            code, out, err = sesstrace("run", "--spec", CHECKS / "phase3" / "SPEC_CELLS.json", "--entry", "T1.logout",
+                                       "--revision", "fixed", "--base", "http://target.example.com", "--out", out_dir)
+            self.assertEqual(code, 2, err)
+            self.assertIn("loopback", err)
+            self.assertFalse(out_dir.exists())
+
+    def test_allow_remote_is_a_recognised_flag_and_bypasses_the_guard(self):
+        # With --allow-remote the run proceeds past the loopback guard. A closed loopback port is used so
+        # that the attempt fails at once on the connection, not on the guard, and no real target is reached.
+        with tempfile.TemporaryDirectory(prefix="sesstrace-test-") as scratch:
+            code, out, err = sesstrace("run", "--spec", CHECKS / "phase3" / "SPEC_CELLS.json", "--entry", "T1.logout",
+                                       "--revision", "fixed", "--base", "http://127.0.0.1:1", "--allow-remote",
+                                       "--out", Path(scratch) / "run")
+            self.assertNotEqual(code, 2, err)
+            self.assertNotIn("refusing a target address", err)
+
+    def test_loopback_predicate(self):
+        from sesstrace.cli import _is_loopback
+        for base in ("http://127.0.0.1:8000", "http://localhost:8000", "http://[::1]:8000", "http://app.localhost:9"):
+            self.assertTrue(_is_loopback(base), base)
+        for base in ("http://target.example.com", "http://10.0.0.5:8000", "http://93.184.216.34"):
+            self.assertFalse(_is_loopback(base), base)
+
 
 if __name__ == "__main__":
     unittest.main()

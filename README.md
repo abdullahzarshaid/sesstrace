@@ -25,7 +25,7 @@ outcome of every step is written down and hashed before the first request is sen
   <img src="docs/architecture.svg" alt="SessTrace replay pipeline: specify, freeze, run, evaluate, audit, verdict" width="880">
 </p>
 
-**At a glance (version 3.1.1)**
+**At a glance (version 3.2.0)**
 
 - Eight synthetic mechanisms, each in a vulnerable and a fixed variant: 16 scenarios and 399 recorded HTTP steps,
   reproduced byte for byte by `sesstrace lab verify`.
@@ -33,7 +33,7 @@ outcome of every step is written down and hashed before the first request is sen
   before the run.
 - In 7 of those checks the copied credential still works before the repair and is refused after it.
 - Every published result can be recomputed from the archived records without contacting any target.
-- Standard library only; 145 tests.
+- Standard library only; 148 tests.
 
 The package is pure Python (3.7 or later), uses the standard library only, and has three parts.
 
@@ -226,9 +226,10 @@ a container engine; see [checks/README.md](checks/README.md).
 
 ## Safety
 
-The laboratory and the tests use loopback only. The checks download and run third-party software at old, vulnerable
-revisions. **Run them only in a disposable, unprivileged local container or virtual machine. Do not use production
-servers, private credentials or targets you are not allowed to test.** The runners use containers without
+The laboratory and the tests use loopback only. `sesstrace run` refuses a base address that is not loopback unless you
+pass `--allow-remote`; use that flag only for a target you are authorised to test. The checks download and run
+third-party software at old, vulnerable revisions. **Run them only in a disposable, unprivileged local container or
+virtual machine. Do not use production servers, private credentials or targets you are not allowed to test.** The runners use containers without
 `--privileged`, without host networking and without published ports; the application runs use a network with no route
 out.
 
