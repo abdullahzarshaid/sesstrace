@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below. The entry will be replaced by the article once it has a DOI."
+message: "If you use this software, please cite the article below. To cite the code itself, name this release."
 title: "SessTrace: replay checks for the withdrawal of session authority"
 type: software
 version: 3.2.0
-date-released: 2026-11-21
+date-released: 2026-12-02
 license: MIT
 repository-code: "https://github.com/abdullahzarshaid/sesstrace"
 url: "https://abdullahzarshaid.github.io/sesstrace/"
@@ -15,20 +15,27 @@ keywords:
   - CWE-613
   - token revocation
   - reproducibility
-references:
-  - type: unpublished
-    title: "Lifecycle Conditions in CWE-613 Disclosures: A Reproducible, Evidence-Linked Characterisation"
-    authors:
-      - family-names: "Bin Zarshaid"
-        given-names: "Abdullah"
-      - family-names: "Siddiqui"
-        given-names: "Shahbaz Akhtar"
-      - family-names: "Khaliq"
-        given-names: "Ayesha"
-      - family-names: "Ahmed"
-        given-names: "Ghufran"
-      - family-names: "Ullah"
-        given-names: "Fasee"
-      - family-names: "Kamal"
-        given-names: "Shahid"
-    notes: "Manuscript under review."
+preferred-citation:
+  type: article
+  title: "Lifecycle Conditions in CWE-613 Disclosures: A Reproducible, Evidence-Linked Characterisation"
+  authors:
+    - family-names: "Bin Zarshaid"
+      given-names: "Abdullah"
+    - family-names: "Siddiqui"
+      given-names: "Shahbaz Akhtar"
+    - family-names: "Khaliq"
+      given-names: "Ayesha"
+    - family-names: "Ahmed"
+      given-names: "Ghufran"
+    - family-names: "Ullah"
+      given-names: "Fasee"
+    - family-names: "Kamal"
+      given-names: "Shahid"
+  journal: "Information"
+  volume: 17
+  issue: 12
+  start: 1233
+  year: 2026
+  month: 12
+  doi: "10.3390/info17121233"
+  url: "https://www.mdpi.com/2078-2489/17/12/1233"

@@ -8,9 +8,9 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2E7D4F.svg"></a>
   <img alt="Python 3.7+" src="https://img.shields.io/badge/python-3.7%2B-3776AB.svg?logo=python&amp;logoColor=white">
   <img alt="Dependencies: none" src="https://img.shields.io/badge/dependencies-none-2E7D4F.svg">
-  <img alt="Tests: 145 passing" src="https://img.shields.io/badge/tests-145%20passing-2E7D4F.svg">
+  <img alt="Tests: 148 passing" src="https://img.shields.io/badge/tests-148%20passing-2E7D4F.svg">
   <img alt="Standard library only" src="https://img.shields.io/badge/standard%20library-only-5A6B6F.svg">
-  <a href="https://github.com/abdullahzarshaid/sesstrace/releases/latest"><img alt="Release: v3.1.1" src="https://img.shields.io/badge/release-v3.1.1-3A5BA0.svg"></a>
+  <a href="https://github.com/abdullahzarshaid/sesstrace/releases/latest"><img alt="Release: v3.2.0" src="https://img.shields.io/badge/release-v3.2.0-3A5BA0.svg"></a>
 </p>
 
 SessTrace checks one property of software that issues sessions or tokens: **after the authority behind a credential has been
@@ -265,11 +265,12 @@ docs/                   method, specification format, adding a target, laborator
 
 SessTrace is written and maintained by Abdullah Bin Zarshaid.
 
-The method and the results are described in a manuscript under review:
+The method and the results are described in a peer-reviewed article:
 *Lifecycle Conditions in CWE-613 Disclosures: A Reproducible, Evidence-Linked Characterisation*
-(A. Bin Zarshaid, S. A. Siddiqui, A. Khaliq, G. Ahmed, F. Ullah and S. Kamal).
-The manuscript also states how the software and the specifications were prepared and checked. Citation data is in
-[CITATION.cff](CITATION.cff); it will be updated when the article has a DOI.
+(A. Bin Zarshaid, S. A. Siddiqui, A. Khaliq, G. Ahmed, F. Ullah and S. Kamal), *Information* 2026, 17(12), 1233,
+<https://doi.org/10.3390/info17121233>.
+The article describes version 3.1.1, which stays available as the tagged release `v3.1.1`. It also states how the
+software and the specifications were prepared and checked. Citation data is in [CITATION.cff](CITATION.cff).
 
 ## Security
 

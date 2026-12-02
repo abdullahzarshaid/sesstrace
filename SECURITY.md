@@ -5,7 +5,8 @@
 Report a suspected vulnerability in SessTrace itself privately, through the Security tab of the repository
 (<https://github.com/abdullahzarshaid/sesstrace/security>). Please do not open a public issue for it.
 
-The supported version is 3.1.1.
+The supported version is 3.2.0. Version 3.1.1, the version described in the article, stays available as a tagged
+release.
 
 ## Using SessTrace safely
 
